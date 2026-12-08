@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markoman Page</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Arial, sans-serif;
+        background: #111827;
+        color: #f3f4f6;
+      }
+
+      body {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 32px 20px;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      button,
+      thead,
+      tbody td:first-child,
+      tbody td:last-child {
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+        letter-spacing: 0.04em;
+      }
+
+      h1 {
+        color: #fbbf24;
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        line-height: 1.1;
+      }
+
+      h2 {
+        color: #93c5fd;
+      }
+
+      p {
+        max-width: 70ch;
+      }
+
+      #commission-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #1f2937;
+      }
+
+      #commission-table th,
+      #commission-table td {
+        padding: 14px;
+        border: 1px solid #374151;
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      #commission-table th {
+        color: #111827;
+        background: #fbbf24;
+        font-size: 1.1rem;
+      }
+
+      #commission-table tbody tr:nth-child(even) {
+        background: #273449;
+      }
+
+      #commission-table img {
+        display: block;
+        width: 200px;
+        max-width: 100%;
+        height: auto;
+        border: 2px solid #93c5fd;
+        border-radius: 8px;
+      }
+
+      #commission-table tbody td:first-child {
+        color: #93c5fd;
+        font-size: 1.2rem;
+      }
+
+      #commission-table tbody td:last-child {
+        color: #fbbf24;
+        white-space: nowrap;
+        font-size: 1.1rem;
+      }
+
+      #offers-button {
+        margin: 8px 0 20px;
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 8px;
+        background: #fbbf24;
+        color: #111827;
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      #offers-button:hover {
+        background: #fcd34d;
+      }
+
+      #offers-button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 3px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 650px) {
+        .table-scroll {
+          overflow-x: auto;
+        }
+
+        #commission-table {
+          min-width: 620px;
+        }
+
+        /* Additional content and social media */
+        #additional-content,
+        #social-links {
+          margin-top: 40px;
+        }
+
+        #additional-content h2,
+        #social-links h2 {
+          color: #93c5fd;
+        }
+
+        #social-links ul {
+          list-style: none;
+          padding: 0;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        #social-links a {
+          display: inline-block;
+          padding: 10px 16px;
+          border: 1px solid #93c5fd;
+          border-radius: 8px;
+          color: #fbbf24;
+          background: #1f2937;
+          text-decoration: none;
+          font-weight: bold;
+          transition:
+            background 0.2s,
+            color 0.2s;
+        }
+
+        #social-links a:hover {
+          background: #fbbf24;
+          color: #111827;
+        }
+
+        #social-links a:focus-visible {
+          outline: 3px solid #93c5fd;
+          outline-offset: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Welcome to my side.</h1>
+    <h2>About Me:</h2>
+    <p>
+      My name is Marko Šeparović. I loved drawing ever since I was a toddler.
+      Not only do I draw better like Jack Kirby, but I also code on Javascript.
+      Still trying to get used to C#.
+    </p>
+    <h2>About commissions:</h2>
+    <p>
+      Whenever they are open, I will post them on my social media. If you want
+      to commission me, either check my Patreon or Kofi page. I will also post
+      the links to my social media on this page.
+    </p>
+    <button
+      id="offers-button"
+      type="button"
+      aria-controls="commission-table"
+      aria-expanded="false"
+      hidden
+    >
+      See what I offer
+    </button>
+    <div class="table-scroll">
+      <table id="commission-table">
+        <thead>
+          <tr>
+            <th scope="col">Commission type</th>
+            <th scope="col">Example</th>
+            <th scope="col">Details</th>
+            <th scope="col">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sketch</td>
+            <td>
+              <img
+                src="cortanasketchexample.jpg"
+                alt="Example sketch"
+                width="200"
+              />
+            </td>
+            <td>Rough pencil-style drawing. I prefer to draw them on paper.</td>
+            <td>$3 or 3 EUR</td>
+          </tr>
+          <tr>
+            <td>Lineart</td>
+            <td>
+              <img
+                src="whitetigerlineart.jpg"
+                alt="Example lineart"
+                width="200"
+              />
+            </td>
+            <td>Clean outlines, no color</td>
+            <td>$6 or 6 EUR</td>
+          </tr>
+          <tr>
+            <td>Color</td>
+            <td>
+              <img
+                src="nikonicolascagecolorexample.png"
+                alt="Example colored commission"
+                width="200"
+              />
+            </td>
+            <td>Finished artwork with color</td>
+            <td>$9 or 9 EUR</td>
+          </tr>
+          <tr>
+            <td>Additional shading to the finished artwork</td>
+            <td>
+              <img
+                src="hotfuzzsoraandlaracropped.png"
+                alt="Example of extra details"
+                width="200"
+              />
+            </td>
+            <td>Shadows and lighting cost more</td>
+            <td>$12 or 12 EUR</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <section id="additional-content">
+      <h2>Additional Content:</h2>
+      <p>
+        Additional characters and backgrounds will increase the price depending
+        on the quality of the artwork, whether it's a sketch or a finished
+        drawing.
+      </p>
+    </section>
+    <section id="social-links">
+      <h2>Find Me Online:</h2>
+      <p>
+        Check out my artwork, follow my updates, or support my work through the
+        links below!
+      </p>
+
+      <ul>
+        <li>
+          <a
+            href="https://markosepjr.newgrounds.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            NewGrounds
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.deviantart.com/markosep2001"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            DeviantArt
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.patreon.com/c/u120339735"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Patreon
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://ko-fi.com/croatianpostman"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ko-Fi
+          </a>
+        </li>
+      </ul>
+    </section>
+    <script src="../fuckyou/fuckyouscript.js"></script>
+    <script>
+      const offersButton = document.getElementById("offers-button");
+      const commissionTable = document.getElementById("commission-table");
+
+      commissionTable.hidden = true;
+      offersButton.hidden = false;
+      offersButton.addEventListener("click", () => {
+        const isExpanded =
+          offersButton.getAttribute("aria-expanded") === "true";
+        commissionTable.hidden = isExpanded;
+        offersButton.setAttribute("aria-expanded", String(!isExpanded));
+        offersButton.textContent = isExpanded
+          ? "See what I offer"
+          : "Hide commission options";
+      });
+    </script>
+  </body>
+</html>

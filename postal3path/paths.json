@@ -1,0 +1,20 @@
+[
+  {
+    "id": "dobar",
+    "naslov": "Dobar path",
+    "slika": "img/dobarpath.png",
+    "sirina": 250,
+    "visina": 375,
+    "strana": "desno",
+    "tekst": "Pridruži se policiji, zaštiti bilo koga poput Uwe Bolla, ne ubijaj i uhapši neprijatelje, ali pazi da ne uhapšiš nevine. To pogoršava karmu."
+  },
+  {
+    "id": "zli",
+    "naslov": "Zli path",
+    "slika": "img/zlipath.png",
+    "sirina": 625,
+    "visina": 552,
+    "strana": "lijevo",
+    "tekst": "Odradi zločine sa svojim kolegama, pobij svakoga na putu i možda izdaj bilo koga."
+  }
+]

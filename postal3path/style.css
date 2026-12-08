@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: #111;
+  font-family: system-ui, sans-serif;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+/* ---------- kartica ---------- */
+.card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5; /* sve kartice iste veličine */
+  border-radius: 12px;
+  background: #000;
+}
+
+/* ---------- slika (smanji se na klik) ---------- */
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* popuni karticu bez razvlačenja */
+  transition: transform 0.4s ease;
+}
+.card.open img {
+  transform: scale(0.92);
+}
+
+/* slika se povlači prema suprotnoj strani od teksta */
+.card[data-strana="desno"] img {
+  transform-origin: left center;
+}
+.card[data-strana="lijevo"] img {
+  transform-origin: right center;
+}
+
+/* ---------- zatamnjenje (prozirni crni sloj) ---------- */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.card.open::after {
+  opacity: 0.6;
+}
+
+/* ---------- gumb ---------- */
+.toggle {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- tekst ---------- */
+.text {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: 55%;
+  margin: 0;
+  color: #fff;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) translateX(var(--from));
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0.4s;
+}
+
+/* dobar path: tekst desno, ulazi zdesna */
+.card[data-strana="desno"] .text {
+  right: 1rem;
+  --from: 40px;
+  text-align: right;
+}
+
+/* zli path: tekst lijevo, ulazi slijeva */
+.card[data-strana="lijevo"] .text {
+  left: 1rem;
+  --from: -40px;
+  text-align: left;
+}
+
+.card.open .text {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ---------- mobitel ---------- */
+@media (max-width: 500px) {
+  .text {
+    width: 85%;
+  }
+}
+
+/* ---------- pristupačnost ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card img,
+  .card::after,
+  .text {
+    transition: none;
+  }
+}

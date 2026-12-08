@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+  <head>
+    <title>OneShot Meni Slider Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="portfolio1shot.css" />
+  </head>
+  <body>
+    <div class="header">
+      <img src="img/logoniko.png" />
+
+      <button onclick="mobileMenu()">MENU</button>
+
+      <ul>
+        <li><a href="#">Početna</a></li>
+        <li><a href="#">O nama</a></li>
+        <li><a href="#">Usluge</a></li>
+        <li><a href="#">Galerija</a></li>
+        <li><a href="#">Kontakt</a></li>
+      </ul>
+    </div>
+
+    <h2>Galerija</h2>
+
+    <div class="slider-wrapper">
+      <button id="left-btn"><i class="arrow"></i></button>
+      <div class="slider-images">
+        <img src="img/slide1mamaandniko.png" />
+        <img src="img/slide2alula.png" />
+        <img src="img/slide3calamus.png" />
+      </div>
+      <button id="right-btn"><i class="arrow"></i></button>
+    </div>
+
+    <h2>Portfolio</h2>
+
+    <div class="portfolio-wrapper">
+      <div class="portfolio-categories">
+        <button data-category="sve" onclick="portfolioSort(this)">Sve</button>
+        <button
+          data-category="stvoritelji"
+          onclick="portfolioSort(this)"
+          class="brown"
+        >
+          Stvoritelji
+        </button>
+        <button
+          data-category="program"
+          onclick="portfolioSort(this)"
+          class="blue"
+        >
+          Program
+        </button>
+        <button
+          data-category="korporacije"
+          onclick="portfolioSort(this)"
+          class="green"
+        >
+          Korporacije
+        </button>
+        <button
+          data-category="ostalo"
+          onclick="portfolioSort(this)"
+          class="rose"
+        >
+          Ostalo
+        </button>
+      </div>
+
+      <div class="portfolio-items">
+        <div class="portfolio-single-item blue" data-category="program">
+          <h3>Program</h3>
+        </div>
+
+        <div class="portfolio-single-item rose" data-category="ostalo">
+          <h3>Uhh</h3>
+        </div>
+
+        <div
+          class="portfolio-single-item blue"
+          data-category="program, stvoritelji"
+        >
+          <h3>Stvoritelji i program</h3>
+        </div>
+
+        <div class="portfolio-single-item green" data-category="korporacije">
+          <h3>Korporacije</h3>
+        </div>
+
+        <div class="portfolio-single-item brown" data-category="stvoritelji">
+          <h3>Stvoritelji</h3>
+        </div>
+
+        <div class="portfolio-single-item rose" data-category="ostalo">
+          <h3>Ostali projekti</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <button onclick="openModal()">Modal Button</button>
+    </div>
+
+    <div class="popup-modal">
+      <button id="closeModal" onclick="closeModal()">X</button>
+
+      <h4>Modal Title</h4>
+      Ništa ne može biti bolje od igre OneShot. Napravljena preko RPG Makera XP,
+      ova igra ima više za isporučiti nego što mislite. Puzzle koje utječu na
+      priču, 4th wall break koji nikad niste vidjeli, jezivi osjećaji, smješni
+      trenuci i priča koja će vas natjerati da razmislite o životu. Vrijedna
+      vašeg vremena.
+    </div>
+
+    <div class="overlay"></div>
+
+    <script type="text/javascript" src="portfolio1shot.js"></script>
+  </body>
+</html>
